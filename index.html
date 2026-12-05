@@ -1981,9 +1981,23 @@
             <label class="block text-xs font-semibold text-slate-400 mb-1.5">AI 음성 재생 속도</label>
             <select id="settingVoiceRate" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 text-xs focus:outline-none focus:border-blue-500">
               <option value="0.8">0.8x (천천히 또박또박)</option>
+              <option value="0.9">0.9x (부드럽고 편안한 속도)</option>
               <option value="1.0" selected>1.0x (표준 원어민 속도)</option>
               <option value="1.15">1.15x (빠른 실전 속도)</option>
             </select>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-semibold text-slate-400">AI 영어 목소리 선택</label>
+              <button type="button" onclick="app.previewSelectedVoice()" class="text-[11px] font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1 transition">
+                <i class="ph-fill ph-speaker-high"></i> 미리 듣기
+              </button>
+            </div>
+            <select id="settingVoiceName" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-slate-200 text-xs focus:outline-none focus:border-blue-500">
+              <option value="auto">✨ 자동 추천 (가장 자연스러운 원어민 음성)</option>
+            </select>
+            <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">Edge의 <span class="text-slate-300 font-semibold">Natural/Online</span> 또는 Chrome의 <span class="text-slate-300 font-semibold">Google US/UK</span> 음성이 가장 자연스러워요.</p>
           </div>
         </div>
 
@@ -2509,7 +2523,7 @@
           name: 'Alex Johnson',
           role: 'Engineering Lead at PayNova (미국 본사 테크 리드)',
           avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
-          initialGreeting: "Good morning! Thanks for joining. Let's start with our Q3 checkout roadmap update. Could you give us a quick briefing on the new payment feature rollout?"
+          initialGreeting: "Hey, good morning! Thanks for hopping on. Let's kick things off with our Q3 checkout roadmap — how's the new payment feature rollout coming along?"
         },
         missionSteps: [
           "1단계: 핵심 패턴으로 발언을 시작하며 결제 모듈 전체 진척도(80% 완료) 브리핑",
@@ -2556,26 +2570,26 @@
         },
         sampleDialogueResponses: {
           fallbackAI: [
-            "Got it. What seems to be the main bottleneck holding back the deployment schedule?",
-            "That makes sense. Which specific third-party payment gateway API is causing the latency spikes?",
-            "Have we reached out to their technical support team to check if there's an SLA guarantee on response times?",
-            "Good initiative. While we wait for their response, what immediate mitigation or fallback plan do you propose?",
-            "A cached workaround sounds smart. How will that affect user checkout conversion or failure rates?",
-            "Glad to hear that. What is our updated timeline for the end-to-end sandbox testing?",
+            "Gotcha, thanks for the heads-up. What's the main bottleneck holding up the deployment right now?",
+            "Ah, makes total sense. Which third-party payment gateway API is giving us those latency spikes?",
+            "Have we pinged their tech support team yet to see if they have an SLA on response times?",
+            "Nice, glad you're on top of that. While we wait to hear back, what kind of quick workaround are you thinking?",
+            "A cached fallback sounds pretty smart. Any idea if that'll impact checkout conversion or failure rates?",
+            "That's good to hear. So what's our updated timeline looking like for end-to-end sandbox testing?",
             "Do we have enough QA bandwidth to cover regression testing over the weekend?",
-            "Excellent. Who from the backend team will be on-call during the weekend deployment?",
-            "Understood. Have we informed the product managers and customer success team about this slight shift?",
-            "Great communication. Are there any dependency risks with the upcoming iOS and Android app store submissions?",
-            "That's reassuring. What telemetry or monitoring alerts are we putting in place once we go live?",
-            "Good. In the worst-case scenario, what does our rollback strategy look like?",
-            "How long would a full rollback take if unexpected payment failures exceed 1%?",
-            "Under five minutes is solid. Have we stress-tested this failover mechanism under simulated peak traffic?",
-            "Impressive. What about data consistency in the transactional database during failovers?",
-            "Good safeguard. Let's make sure the audit logs capture every transaction status accurately.",
-            "Understood. Could you summarize the revised critical path milestones for our executive briefing?",
-            "Clear and concise. Is there any additional budget or compute resource needed to unblock your team?",
-            "Perfect. I will align with VP of Product this afternoon and sign off on the extra QA budget.",
-            "Outstanding leadership on managing this crisis. Let's touch base again at tomorrow morning's standup to finalize!"
+            "Awesome. Who from backend is going to be on-call during the weekend rollout?",
+            "Got it. Have we looped in the PMs and customer success team about the slight shift yet?",
+            "Appreciate you keeping everyone in the loop. Any dependency risks with the upcoming iOS and Android releases?",
+            "That's a relief. What kind of monitoring alerts are we setting up once we go live?",
+            "Sounds solid. Just in case things go sideways, what's our rollback plan look like?",
+            "How fast can we roll back if payment failures ever creep above 1%?",
+            "Under five minutes is super solid. Have we stress-tested that failover under simulated peak traffic?",
+            "Nice! What about database consistency during a failover — are we covered there?",
+            "Smart safeguard. Let's just make sure our audit logs capture every transaction cleanly.",
+            "Got it. Could you pull together a quick summary of the revised milestones for the exec sync?",
+            "Super clear, thanks. Do you need any extra budget or compute resources to keep your team unblocked?",
+            "Perfect. I'll sync with our VP of Product this afternoon and get that extra QA budget signed off.",
+            "Really awesome job staying ahead of this! Let's catch up at tomorrow morning's standup to lock everything in."
           ]
         }
       },
@@ -2590,7 +2604,7 @@
           name: 'Sarah Miller',
           role: 'Client Director at Global Logistics (물류 총괄 디렉터)',
           avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80',
-          initialGreeting: "Hello! Sarah Miller speaking from Global Logistics. How can I help you today?"
+          initialGreeting: "Hi there! This is Sarah Miller from Global Logistics. Thanks for calling — what's on your mind today?"
         },
         missionSteps: [
           "1단계: 예의 바르게 인사 후 긴급 서버 장애로 인한 미팅 연기(Push back) 정중히 요청",
@@ -2637,26 +2651,26 @@
         },
         sampleDialogueResponses: {
           fallbackAI: [
-            "I understand emergencies happen. What day and time were you thinking instead?",
-            "Thursday at 3 PM EST works well on my calendar. What specific agenda items should we prioritize?",
-            "That makes sense. Have you had a chance to review the revised logistics tier pricing we sent over?",
-            "Great. Are there any clauses in the master service agreement that your legal team raised flags on?",
-            "Understood. We can adjust Section 4 to clarify the liability cap for delayed freight deliveries.",
-            "How does a 60-day notice period for contract renewal sound to your procurement department?",
-            "Fair point. We can meet in the middle with a 45-day window. Who else will be attending on Thursday?",
-            "Good to know our supply chain director will be joining as well. Should we send a pre-read deck?",
-            "I will have the executive summary deck ready by Wednesday noon. Does your team need API specs as well?",
-            "We will bundle the EDI and API documentation in the same invite. What about custom clearance protocols?",
-            "Got it. Our customs brokerage team can prepare a 1-page compliance overview before the call.",
-            "How are your current warehouse inventory levels holding up amidst the recent port congestion?",
-            "Glad to hear your safety stock is buffer-protected. Will we be discussing air freight expedites as well?",
-            "We have reserved chartered cargo capacity just in case. What volume commitments are you targeting for Q4?",
-            "That volume qualifies for our Tier-1 freight discount bracket. Would you like that reflected in the quote?",
-            "I'll have our billing team recalculate the rate card accordingly. Do you have payment terms preferences?",
-            "Net-45 days works for us if we execute the agreement before the end of the month.",
-            "I will update the calendar invite right now with the updated Zoom link and revised agenda.",
-            "Is there anything else your leadership team would like us to prepare ahead of Thursday's session?",
-            "Perfect! Thank you for the proactive communication. Looking forward to our fruitful discussion on Thursday at 3 PM EST!"
+            "Oh, totally understand — emergencies happen! What day and time were you thinking instead?",
+            "Thursday at 3 PM EST looks open on my end. Which agenda items should we tackle first?",
+            "Makes sense. By the way, have you had a chance to look over the updated logistics pricing we sent?",
+            "Great! Did your legal team flag anything in the service agreement we should know about?",
+            "Totally fair. We can tweak Section 4 to make the liability cap for delayed freight clearer.",
+            "How does a 60-day notice window for contract renewal sound to your procurement team?",
+            "Fair point — let's meet in the middle at 45 days. Who else is joining from your side on Thursday?",
+            "Oh nice, glad your supply chain director can make it too. Want us to send over a quick pre-read deck?",
+            "I'll get the summary deck over by Wednesday noon. Does your team need the API specs too?",
+            "Easy, we'll attach both the EDI and API docs to the invite. What about customs clearance protocols?",
+            "Got it. I'll ask our customs team to put together a quick one-pager before we hop on.",
+            "How are your warehouse inventory levels holding up with all the recent port delays?",
+            "Glad to hear your safety stock is in good shape. Are we talking air freight expedites on Thursday too?",
+            "We've held some extra cargo space just in case. Roughly what volume are you aiming for in Q4?",
+            "Oh, that volume easily qualifies for our Tier-1 discount. Want me to build that into the quote?",
+            "I'll have billing refresh the rate card for you. Any preference on payment terms?",
+            "Net-45 works fine on our side as long as we wrap up the agreement before month-end.",
+            "I'll update the calendar invite right now with the new Zoom link and agenda.",
+            "Anything else your leadership team wants us to prep ahead of Thursday?",
+            "Awesome! Thanks so much for the quick heads-up. Talk to you Thursday at 3 PM EST!"
           ]
         }
       },
@@ -2671,7 +2685,7 @@
           name: 'David Sterling',
           role: 'Managing Partner & VC Investor (수석 투자 파트너)',
           avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
-          initialGreeting: "Thank you for the presentation. The user growth metrics look promising, but I have a question regarding your customer acquisition cost."
+          initialGreeting: "Thanks for walking us through the deck! The user growth looks really promising, though I'd love to dig into your customer acquisition cost for a second."
         },
         missionSteps: [
           "1단계: 핵심 패턴을 사용해 차트 데이터를 인용하며 유기적 전환율 상승세 강조",
@@ -2752,7 +2766,7 @@
           name: 'Elena Rostova',
           role: 'Procurement VP at Enterprise Cloud (구매 총괄 부사장)',
           avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80',
-          initialGreeting: "We reviewed your initial price quote. While the features meet our requirements, the total annual license fee is slightly above our allocated budget."
+          initialGreeting: "Thanks for sending over the initial quote. The features check all our boxes, though the annual license fee is coming in a bit over our budget."
         },
         missionSteps: [
           "1단계: 핵심 패턴을 사용하여 '2년 장기 계약'을 조건으로 15% 볼륨 할인 제안",
@@ -2833,7 +2847,7 @@
           name: 'Michael Chang',
           role: 'Director of Talent Acquisition (기술 채용 디렉터)',
           avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80',
-          initialGreeting: "Welcome! To start our interview, could you walk me through a challenging technical project you led in your previous role?"
+          initialGreeting: "Welcome, glad you could make it! To kick things off, could you walk me through a tough technical project you led in your last role?"
         },
         missionSteps: [
           "1단계: 핵심 패턴으로 클라우드 인프라 마이그레이션 프로젝트를 주도했던 상황(Situation/Task) 설명",
@@ -4805,12 +4819,26 @@
         this.micStream = null;
         this.animFrameId = null;
         this.speechSynthesis = window.speechSynthesis;
+        this.availableVoices = [];
         this.voiceRate = 1.0;
+        this.preferredVoiceName = localStorage.getItem('speakbiz_voice_name') || 'auto';
         this.geminiKey = localStorage.getItem('speakbiz_gemini_key') || '';
-        this.geminiModel = localStorage.getItem('speakbiz_gemini_model') || 'gemini-1.5-flash';
+        this.geminiModel = localStorage.getItem('speakbiz_gemini_model') || 'gemini-2.5-flash';
         this.geminiApiVersion = localStorage.getItem('speakbiz_gemini_apiver') || 'v1beta';
         this.discoveredModels = [];
         this.theme = localStorage.getItem('speakbiz_theme') || 'dark';
+
+        // 브라우저 비동기 TTS 음성 목록 자동 로드
+        if (this.speechSynthesis) {
+          const loadVoices = () => {
+            this.availableVoices = this.speechSynthesis.getVoices() || [];
+            this.populateVoiceSelect();
+          };
+          loadVoices();
+          if (typeof this.speechSynthesis.onvoiceschanged !== 'undefined') {
+            this.speechSynthesis.onvoiceschanged = loadVoices;
+          }
+        }
 
         // Floating Word Dictionary Engine
         this.wordDictHideTimer = null;
@@ -5942,27 +5970,31 @@
 
         if (hasKey) {
           try {
-            const prompt = `You are an expert English business coach and curriculum architect.
-Create a complete 3-stage English learning scenario for this topic:
+            const prompt = `You are a friendly, experienced native English speaking coach and curriculum designer.
+Create a natural, practical 3-stage English learning scenario for this topic:
 Topic Title: "${title}"
 Category: "${category}"
 Persona / Role: "${personaInput || 'Professional Counterpart'}"
 Level: "${level}"
 
+STYLE RULES:
+- English sentences (greeting, drillEn, keyPatterns, sampleResponses) MUST sound like real spoken native English (use natural contractions like I'm, we'll, let's, that's; avoid stiff textbook or robotic AI phrasing).
+- Korean text (description, drillKo, drillTip, missions, keyPatterns[].korean) MUST be written in warm, natural Korean (~해요체, no stiff translationese like ~하고자 합니다 or 귀사).
+
 Respond with ONLY a raw JSON object (no markdown, no backticks):
 {
   "title": "${title}",
-  "description": "2-3 sentences in friendly Korean describing realistic context and stakes",
+  "description": "2-3 sentences in warm, friendly Korean (~해요체) describing a realistic situation",
   "personaName": "${personaInput ? personaInput.split('(')[0].trim() : 'Alex Morgan'}",
   "personaRole": "${personaInput || 'Global Business Partner (글로벌 파트너)'}",
-  "greeting": "Natural 1-2 sentence English greeting from persona to initiate roleplay",
-  "drillEn": "One high-impact, reusable core sentence pattern in English",
-  "drillKo": "Accurate Korean translation",
-  "drillTip": "Helpful Korean pronunciation or business nuance tip",
+  "greeting": "Warm, natural 1-2 sentence spoken English greeting from persona to start the conversation",
+  "drillEn": "One natural, reusable spoken English sentence pattern (with contractions where natural)",
+  "drillKo": "Natural, conversational Korean translation",
+  "drillTip": "Friendly Korean pronunciation or speaking nuance tip (~해요체)",
   "mission1": "1단계: ... (Korean)",
   "mission2": "2단계: ... (Korean)",
   "mission3": "3단계: ... (Korean)",
-  "keywords": ["keyword1 (meaning)", "keyword2 (meaning)", "keyword3 (meaning)", "keyword4 (meaning)"],
+  "keywords": ["keyword1 (자연스러운 뜻)", "keyword2 (자연스러운 뜻)", "keyword3 (자연스러운 뜻)", "keyword4 (자연스러운 뜻)"],
   "keyPatterns": [
     { "category": "오프닝", "english": "...", "korean": "..." },
     { "category": "핵심 제안", "english": "...", "korean": "..." },
@@ -5971,11 +6003,11 @@ Respond with ONLY a raw JSON object (no markdown, no backticks):
     { "category": "마무리", "english": "...", "korean": "..." }
   ],
   "sampleResponses": [
-    "Thank you for bringing that up. Could you tell me more about your thoughts on this?",
-    "I see your point. How do you suggest we proceed from here?",
-    "That sounds like an effective approach. Let's make sure we align on the details.",
-    "I appreciate your initiative on this. When can we review the initial results?",
-    "Excellent! I look forward to our continued collaboration."
+    "Oh, good point — could you tell me a bit more about what you're thinking?",
+    "Yeah, I see where you're coming from. How do you want to tackle the next step?",
+    "That sounds like a really solid plan. Let's make sure we're aligned on the timing.",
+    "Love that approach! When do you think we can check back in on the results?",
+    "Awesome, thanks for walking me through that. Let's stay in touch!"
   ]
 }`;
 
@@ -6017,35 +6049,35 @@ Respond with ONLY a raw JSON object (no markdown, no backticks):
 
         return {
           title: title,
-          description: `'${title}' 상황에서 실전에 바로 활용할 수 있는 핵심 비즈니스 영어 회화 세션입니다. 상대방과 자연스럽게 소통하며 원하는 목표를 부드럽고 명확하게 달성해보세요.`,
+          description: `'${title}' 상황에서 바로 써먹을 수 있는 실전 영어 회화 연습이에요. 상대방과 자연스럽게 이야기를 주고받으며 원하는 방향을 편하게 전달해 보세요!`,
           personaName: personaName,
           personaRole: personaRole,
-          greeting: `Hello! Thanks for taking the time to connect. Let's discuss "${title}". How would you like to start?`,
-          drillEn: `I'd like to share our thoughts on how we can collaborate effectively on this.`,
-          drillKo: `이 사안에 대해 저희가 어떻게 효과적으로 협력할 수 있을지 의견을 나누고 싶습니다.`,
-          drillTip: `'I want to talk about ~'보다 'I\'d like to share our thoughts on ~'을 쓰면 정중하면서도 세련된 인상을 줍니다.`,
-          mission1: `1단계: 정중한 인사와 함께 이번 논의의 핵심 목적 명확히 밝히기`,
-          mission2: `2단계: 상황에 대한 구체적인 의견 또는 질문을 주고받으며 대화 이어가기`,
-          mission3: `3단계: 실천 가능한 액션 플랜을 제시하고 긍정적으로 대화 마무리하기`,
+          greeting: `Hey, thanks for making time to chat! Let's jump right into "${title}" — where would you like to start?`,
+          drillEn: `I'd love to share a few ideas on how we can work together on this.`,
+          drillKo: `이 부분에서 우리가 어떻게 같이 진행하면 좋을지 제 생각을 몇 가지 나눠보고 싶어요.`,
+          drillTip: `'I want to talk about ~'보다 'I'd love to share a few ideas on ~'을 쓰면 훨씬 부드럽고 원어민답게 들려요.`,
+          mission1: `1단계: 반갑게 인사하고 오늘 이야기할 핵심 주제를 편하게 꺼내기`,
+          mission2: `2단계: 구체적인 의견이나 질문을 주고받으며 자연스럽게 대화 이어가기`,
+          mission3: `3단계: 다음 할 일을 가볍게 정리하고 기분 좋게 마무리하기`,
           keywords: [
-            "collaborate (협력하다)",
-            "align on (~에 대해 조율하다)",
-            "action plan (실행 계획)",
-            "follow up (후속 조치하다)"
+            "work together (함께 협업하다)",
+            "on the same page (의견이 일치하다)",
+            "next steps (다음 단계)",
+            "follow up (후속 연락하다)"
           ],
           keyPatterns: [
-            { category: "오프닝 & 목적 전달", english: "I'd like to share our perspective on this matter.", korean: "이 사안에 대한 저희의 견해를 공유해 드리고자 합니다." },
-            { category: "핵심 의견 제안", english: "One possible approach would be to prioritize the key requirements first.", korean: "핵심 요구사항을 먼저 우선순위화하는 접근법이 좋습니다." },
-            { category: "상대방 의견 확인", english: "Does that align with your expectations for this phase?", korean: "이 단계에 대한 귀사의 기대치와 잘 부합하나요?" },
-            { category: "유연한 조율", english: "We are flexible and happy to adjust based on your feedback.", korean: "귀사의 피드백에 맞춰 유연하게 조정할 준비가 되어 있습니다." },
-            { category: "마무리 & 확약", english: "I will follow up with a brief summary email by tomorrow.", korean: "내일까지 간단한 요약 이메일로 후속 조치해 드리겠습니다." }
+            { category: "오프닝 & 목적 전달", english: "I'd love to share my take on how we can handle this.", korean: "이걸 어떻게 풀어가면 좋을지 제 생각을 좀 나눠보고 싶어요." },
+            { category: "핵심 의견 제안", english: "One good approach would be to tackle the top priorities first.", korean: "가장 급한 우선순위부터 먼저 처리하는 게 좋을 것 같아요." },
+            { category: "상대방 의견 확인", english: "Does that line up with what you had in mind?", korean: "생각하고 계셨던 방향과 잘 맞나요?" },
+            { category: "유연한 조율", english: "We're totally flexible and happy to tweak things based on your feedback.", korean: "피드백 주시면 거기에 맞춰서 언제든 유연하게 조율할 수 있어요." },
+            { category: "마무리 & 확약", english: "I'll send over a quick recap email by tomorrow.", korean: "내일까지 간단히 정리해서 이메일로 보내드릴게요." }
           ],
           sampleResponses: [
-            "That sounds like a solid starting point. Could you elaborate on that?",
-            "I see what you mean. What timeline are you thinking about?",
-            "That makes good sense. Let's definitely keep that in mind.",
-            "I agree with that direction. Thank you for clarifying!",
-            "Great! Let's touch base again after we review the next steps."
+            "Oh, that's a great place to start! Could you walk me through that a bit more?",
+            "Yeah, that totally makes sense. What kind of timeline are you thinking?",
+            "Good call — let's definitely keep that in mind as we plan this out.",
+            "I'm on board with that direction. Thanks for clearing that up!",
+            "Awesome! Let's touch base again once we've reviewed the next steps."
           ]
         };
       }
@@ -6618,7 +6650,8 @@ Respond with ONLY a raw JSON object (no markdown, no backticks):
 
         const initialText = this.currentScenario.persona.initialGreeting;
         this.addChatMessage('ai', initialText);
-        this.playTextToSpeech(initialText, this.voiceRate);
+        const autoGender = this.preferredVoiceName === 'auto' ? this.getPersonaGender(this.currentScenario?.persona?.name) : null;
+        this.playTextToSpeech(initialText, this.voiceRate, 1.0, null, autoGender);
       }
 
       renderBriefingCard() {
@@ -6819,20 +6852,20 @@ Respond with ONLY a raw JSON object (no markdown, no backticks):
         if (style === 'casual') styleInstruction = "idiomatic, natural native speaker conversational business expressions";
         if (style === 'diplomatic') styleInstruction = "tactful, diplomatic, and politely persuasive expressions";
 
-        const prompt = `You are an elite business English communication coach.
+        const prompt = `You are a friendly native English speaking coach.
 Current Scenario Topic: "${this.currentScenario.title}" (${this.currentScenario.categoryName}).
 Detailed Context: "${this.currentScenario.description}".
 Target Pattern: "${this.currentScenario.drillPattern.english}".
 
-Generate 4 BRAND NEW, highly practical and sophisticated ${styleInstruction} that a professional can speak during this conversation.
-Provide diverse, high-impact business phrasing.
+Generate 4 BRAND NEW, super natural spoken ${styleInstruction} that real native speakers actually say out loud in this situation (use natural contractions; avoid stiff textbook prose).
+Write Korean translations in smooth, natural conversational Korean (~해요체, no awkward translationese).
 
 Output ONLY a JSON array with 4 objects (no markdown, no other text):
 [
   {
-    "category": "Short category label in Korean (e.g. 임원 보고용 격식, 병목 이슈 설명, 완곡한 대안 제시, 승인 요청)",
-    "english": "Natural, native-level English expression",
-    "korean": "자연스러운 한국어 뜻 및 뉘앙스 설명"
+    "category": "짧은 한국어 태그 (예: 부드러운 보고, 이슈 공유, 대안 제시, 일정 확인)",
+    "english": "Natural, native spoken English expression",
+    "korean": "자연스러운 한국어 뜻"
   }
 ]`;
 
@@ -6888,19 +6921,19 @@ Output ONLY a JSON array with 4 objects (no markdown, no other text):
           return;
         }
 
-        const prompt = `You are an elite business English translator and coach.
-The user wants to express the following idea in a business meeting:
+        const prompt = `You are a native English speaking coach helping a Korean speaker sound completely natural.
+The user wants to express the following idea out loud in a real conversation:
 Korean: "${koreanText}"
 Context: "${this.currentScenario.title}"
 
-Provide 3 sophisticated business English alternatives with different nuances (Formal, Direct, Diplomatic).
+Provide 3 natural spoken English alternatives with different nuances (Polite, Casual Native, Diplomatic). Use natural contractions and real spoken English — NOT stiff textbook translations. Write Korean nuance explanations in warm, friendly Korean (~해요체).
 
 Output ONLY a JSON array with 3 objects (no markdown, no other text):
 [
   {
-    "category": "격식체 (Formal) or 원어민 실전 (Native) or 완곡한 표현 (Diplomatic)",
-    "english": "Polished English business sentence",
-    "korean": "한국어 의미 및 뉘앙스"
+    "category": "정중한 표현 (Polite) or 원어민 구어 (Native) or 부드러운 조율 (Diplomatic)",
+    "english": "Natural spoken English sentence",
+    "korean": "자연스러운 한국어 의미 및 뉘앙스 (~해요체)"
   }
 ]`;
 
@@ -6948,31 +6981,33 @@ Output ONLY a JSON array with 3 objects (no markdown, no other text):
           btn.disabled = true;
         }
 
-        const prompt = `You are a world-class business English coach. Create a realistic, highly specific business roleplay scenario for practicing the pattern "${this.currentScenario.drillPattern.english}".
+        const prompt = `You are a friendly native English speaking coach. Create a realistic, lively spoken roleplay scenario for practicing the pattern "${this.currentScenario.drillPattern.english}".
 Topic: "${this.currentScenario.title}".
 Category: "${this.currentScenario.categoryName}".
 
-Generate a specific concrete business situation with real company/project context, realistic challenge/numbers, a 3-step conversation guide, 4-5 tailored business key pattern expressions, and an opening greeting from the persona.
+STYLE RULES:
+- All English text (initialGreeting, keyPatterns[].english) MUST sound like real spoken native English (use natural contractions like I'm, we'll, that's, let's; warm, human, conversational).
+- All Korean text MUST be friendly, natural Korean (~해요체, no stiff translationese).
 
 Output ONLY a JSON object (no markdown, no other text) with this format:
 {
   "title": "Specific Case Title in Korean",
-  "description": "Very specific background context in Korean (2-3 sentences with realistic project name, numbers, deadlines, and challenges)",
+  "description": "Natural background context in warm Korean (~해요체, 2-3 sentences with realistic project name, numbers, deadlines)",
   "missionSteps": [
-    "1단계: [Detailed Korean instruction to open with the target pattern]",
-    "2단계: [Detailed Korean instruction to explain the specific bottleneck/issue]",
-    "3단계: [Detailed Korean instruction to propose workaround/resolution and reach alignment]"
+    "1단계: [Friendly Korean instruction to open with the target pattern]",
+    "2단계: [Friendly Korean instruction to explain the specific issue]",
+    "3단계: [Friendly Korean instruction to suggest a solution and wrap up]"
   ],
-  "keywords": ["keyword1 (meaning)", "keyword2 (meaning)", "keyword3 (meaning)", "keyword4 (meaning)"],
+  "keywords": ["keyword1 (자연스러운 뜻)", "keyword2 (자연스러운 뜻)", "keyword3 (자연스러운 뜻)", "keyword4 (자연스러운 뜻)"],
   "keyPatterns": [
-    { "category": "오프닝/보고", "english": "Natural English sentence", "korean": "자연스러운 한국어 뜻" },
-    { "category": "문제/병목 설명", "english": "Natural English sentence", "korean": "자연스러운 한국어 뜻" },
-    { "category": "해결책 제안", "english": "Natural English sentence", "korean": "자연스러운 한국어 뜻" },
-    { "category": "일정/피드백 요청", "english": "Natural English sentence", "korean": "자연스러운 한국어 뜻" }
+    { "category": "오프닝/보고", "english": "Natural spoken English sentence", "korean": "자연스러운 한국어 뜻" },
+    { "category": "문제/이슈 설명", "english": "Natural spoken English sentence", "korean": "자연스러운 한국어 뜻" },
+    { "category": "해결책 제안", "english": "Natural spoken English sentence", "korean": "자연스러운 한국어 뜻" },
+    { "category": "일정/피드백 요청", "english": "Natural spoken English sentence", "korean": "자연스러운 한국어 뜻" }
   ],
   "partnerName": "Partner Full Name",
   "partnerRole": "Partner Job Title & Dept in Korean",
-  "initialGreeting": "Natural English opening greeting spoken by the partner (1-2 sentences setting up the conversation)"
+  "initialGreeting": "Warm, natural spoken English opening greeting from the partner (1-2 sentences with contractions, like a real colleague on a call)"
 }`;
 
         try {
@@ -7006,7 +7041,8 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
             this.conversationHistory = [];
             this.userRoleplayTurns = 0;
             this.addChatMessage('ai', this.currentScenario.persona.initialGreeting);
-            this.playTextToSpeech(this.currentScenario.persona.initialGreeting, this.voiceRate);
+            const autoGender = this.preferredVoiceName === 'auto' ? this.getPersonaGender(this.currentScenario?.persona?.name) : null;
+            this.playTextToSpeech(this.currentScenario.persona.initialGreeting, this.voiceRate, 1.0, null, autoGender);
 
             alert('✨ 새로운 실전 비즈니스 상황과 맞춤 표현을 뚝딱 만들어 드렸어요!');
           } else {
@@ -7258,7 +7294,8 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
         const cleanText = userText.trim();
 
         // 1. Immediately post User Message to chat stream
-        this.addChatMessage('user', cleanText);
+        const userMsgEl = this.addChatMessage('user', cleanText);
+        const userHistoryIdx = this.conversationHistory.length - 1;
         this.userRoleplayTurns++;
 
         const chatStream = document.getElementById('chatStream');
@@ -7275,6 +7312,8 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
           chatStream.scrollTop = chatStream.scrollHeight;
         }
 
+        const autoGender = this.preferredVoiceName === 'auto' ? this.getPersonaGender(this.currentScenario?.persona?.name) : null;
+
         try {
           // 3. Generate AI Response
           const aiResult = await this.generateAIResponse(cleanText);
@@ -7282,9 +7321,22 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
 
           const aiText = typeof aiResult === 'object' ? aiResult.reply : aiResult;
           const aiHint = typeof aiResult === 'object' ? aiResult.hint : null;
+          const aiCoaching = typeof aiResult === 'object' ? aiResult.userCoaching : null;
+
+          // Gemini 실시간 맞춤 발음·억양·표현 코칭이 도착하면 방금 보낸 사용자 카드에 즉시 반영
+          if (aiCoaching && userMsgEl) {
+            const coachingSlot = userMsgEl.querySelector('.user-coaching-card');
+            if (coachingSlot) {
+              coachingSlot.outerHTML = this.renderUserCoachingCardHTML(aiCoaching, true);
+            }
+            if (this.conversationHistory[userHistoryIdx]) {
+              this.conversationHistory[userHistoryIdx].coachingData = aiCoaching;
+              this.saveCurrentConversationHistory();
+            }
+          }
 
           this.addChatMessage('ai', aiText, aiHint);
-          this.playTextToSpeech(aiText, this.voiceRate);
+          this.playTextToSpeech(aiText, this.voiceRate, 1.0, null, autoGender);
 
           if (chatStream) {
             chatStream.scrollTop = chatStream.scrollHeight;
@@ -7296,12 +7348,81 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
           console.error("processUserRoleplayInput error:", err);
           const fallbacks = this.currentScenario.sampleDialogueResponses.fallbackAI;
           const turnIndex = Math.min(this.userRoleplayTurns - 1, fallbacks.length - 1);
-          const reply = fallbacks[turnIndex] || "Understood. That sounds like a solid business approach. Let's proceed with the next step.";
+          const reply = fallbacks[turnIndex] || "Got it, that sounds like a solid plan. What's our next step from here?";
           const hint = this.getRecommendedReplyForTurn(this.userRoleplayTurns, reply);
           this.addChatMessage('ai', reply, hint);
-          this.playTextToSpeech(reply, this.voiceRate);
+          this.playTextToSpeech(reply, this.voiceRate, 1.0, null, autoGender);
           this.updateRoleplayTurnProgress();
         }
+      }
+
+      // 실시간 사용자 발화 코칭 카드 HTML 렌더링 (오프라인 기본 분석 & Gemini AI 맞춤 분석 공용)
+      renderUserCoachingCardHTML(coaching, isAiEnhanced = false) {
+        if (!coaching) return '';
+        const badgeText = isAiEnhanced ? '✨ AI 맞춤 코칭' : '실시간 발화 진단';
+        return `
+          <div class="user-coaching-card w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-2.5 text-xs text-left shadow-md">
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
+              <div class="flex items-center gap-1.5 font-bold text-amber-300 text-[11px]">
+                <span class="w-5 h-5 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs">
+                  <i class="ph-bold ph-microphone-stage"></i>
+                </span>
+                <span>🎙️ 실시간 발음·억양 코칭 & 유사 표현</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">
+                ${badgeText}
+              </span>
+            </div>
+
+            <div class="space-y-1 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800/80">
+              <div class="flex items-center gap-1.5 text-blue-400 font-bold text-[11px]">
+                <i class="ph-bold ph-waveform text-xs"></i> 🗣️ 발음 & 연음 팁:
+              </div>
+              <div class="text-slate-200 text-[11px] leading-relaxed">
+                ${coaching.pronunciationTip || ''}
+              </div>
+            </div>
+
+            <div class="space-y-1 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800/80">
+              <div class="flex items-center gap-1.5 text-indigo-400 font-bold text-[11px]">
+                <i class="ph-bold ph-chart-line-up text-xs"></i> 📈 억양 & 리듬 팁:
+              </div>
+              <div class="text-slate-200 text-[11px] leading-relaxed">
+                ${coaching.intonationTip || ''}
+              </div>
+            </div>
+
+            ${coaching.similarExpressions && coaching.similarExpressions.length > 0 ? `
+              <div class="space-y-2 pt-1 border-t border-slate-800/60">
+                <div class="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px]">
+                  <i class="ph-bold ph-sparkle text-xs"></i> ✨ 원어민은 이렇게도 말해요:
+                </div>
+                <div class="space-y-2">
+                  ${coaching.similarExpressions.map(sim => `
+                    <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/90 flex flex-col justify-between gap-1.5 shadow-sm">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[9px] font-bold">${sim.tag || '유사 표현'}</span>
+                        <div class="flex items-center gap-1">
+                          <button onclick="app.playTextToSpeech('${(sim.english || '').replace(/'/g, "\\'")}', app.voiceRate || 1.0)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-blue-300 hover:text-white flex items-center justify-center transition border border-slate-700 active:scale-95 shadow-sm" title="발음 듣기">
+                            <i class="ph-fill ph-speaker-high text-xs"></i>
+                          </button>
+                          <button onclick="app.bookmarkExpression('${(sim.english || '').replace(/'/g, "\\'")}', '${(sim.korean || '').replace(/'/g, "\\'")}')" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 flex items-center justify-center transition border border-slate-700 active:scale-95 shadow-sm" title="표현노트에 저장">
+                            <i class="ph-bold ph-star text-xs"></i>
+                          </button>
+                          <button onclick="app.insertPatternToInput('${(sim.english || '').replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-lg bg-blue-600/30 hover:bg-blue-600 text-blue-300 hover:text-white text-[10px] font-bold transition flex items-center gap-0.5 border border-blue-500/40 shadow-sm active:scale-95">
+                            <i class="ph-bold ph-arrow-down-left"></i> 대화창 넣기
+                          </button>
+                        </div>
+                      </div>
+                      <div class="en-font text-xs font-bold text-blue-200">"${this.formatInteractiveEnglish(sim.english || '')}"</div>
+                      <div class="text-[10px] text-slate-300">${sim.korean || ''}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        `;
       }
 
       addChatMessage(sender, text, hintData = null, coachingData = null, saveHistory = true) {
@@ -7328,7 +7449,7 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
               
               <!-- AI Speech Replay Toolbar -->
               <div class="flex items-center gap-2 pt-0.5 flex-wrap">
-                <button onclick="app.playTextToSpeech('${text.replace(/'/g, "\\'")}', app.voiceRate || 1.0)" class="text-[10px] text-slate-400 hover:text-blue-400 flex items-center gap-1 transition">
+                <button onclick="app.playTextToSpeech('${text.replace(/'/g, "\\'")}', app.voiceRate || 1.0, 1.0, null, app.preferredVoiceName === 'auto' ? app.getPersonaGender(app.currentScenario?.persona?.name) : null)" class="text-[10px] text-slate-400 hover:text-blue-400 flex items-center gap-1 transition">
                   <i class="ph ph-speaker-high"></i> AI 발음 다시 듣기
                 </button>
                 <button onclick="app.toggleLoopCustomText('${text.replace(/'/g, "\\'")}', this)" class="text-[10px] text-slate-400 hover:text-purple-400 flex items-center gap-1 transition">
@@ -7443,75 +7564,7 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
               </div>
 
               <!-- REAL-TIME PRONUNCIATION, INTONATION & SIMILAR EXPRESSIONS COACHING CARD -->
-              ${coaching ? `
-                <div class="user-coaching-card w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 space-y-2.5 text-xs text-left shadow-md">
-                  
-                  <!-- Card Header -->
-                  <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
-                    <div class="flex items-center gap-1.5 font-bold text-amber-300 text-[11px]">
-                      <span class="w-5 h-5 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs">
-                        <i class="ph-bold ph-microphone-stage"></i>
-                      </span>
-                      <span>🎙️ 실시간 발음·억양 코칭 & 유사 표현</span>
-                    </div>
-                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold">
-                      실시간 발화 진단
-                    </span>
-                  </div>
-
-                  <!-- 1. 발음 & 연음(Linking) 교정 포인트 -->
-                  <div class="space-y-1 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800/80">
-                    <div class="flex items-center gap-1.5 text-blue-400 font-bold text-[11px]">
-                      <i class="ph-bold ph-waveform text-xs"></i> 🗣️ 발음 및 연음(Linking) 팁:
-                    </div>
-                    <div class="text-slate-200 text-[11px] leading-relaxed">
-                      ${coaching.pronunciationTip}
-                    </div>
-                  </div>
-
-                  <!-- 2. 억양 & 인토네이션(Intonation Curve) 코칭 -->
-                  <div class="space-y-1 bg-slate-950/70 p-2.5 rounded-xl border border-slate-800/80">
-                    <div class="flex items-center gap-1.5 text-indigo-400 font-bold text-[11px]">
-                      <i class="ph-bold ph-chart-line-up text-xs"></i> 📈 억양 & 강세(Intonation) 팁:
-                    </div>
-                    <div class="text-slate-200 text-[11px] leading-relaxed">
-                      ${coaching.intonationTip}
-                    </div>
-                  </div>
-
-                  <!-- 3. 원어민 추천 유사 표현 (Alternative Expressions) -->
-                  ${coaching.similarExpressions && coaching.similarExpressions.length > 0 ? `
-                    <div class="space-y-2 pt-1 border-t border-slate-800/60">
-                      <div class="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px]">
-                        <i class="ph-bold ph-sparkle text-xs"></i> ✨ 같은 상황, 다른 원어민 유사 표현:
-                      </div>
-                      <div class="space-y-2">
-                        ${coaching.similarExpressions.map(sim => `
-                          <div class="bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/90 flex flex-col justify-between gap-1.5 shadow-sm">
-                            <div class="flex items-center justify-between gap-2">
-                              <span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[9px] font-bold">${sim.tag || '유사 표현'}</span>
-                              <div class="flex items-center gap-1">
-                                <button onclick="app.playTextToSpeech('${sim.english.replace(/'/g, "\\'")}', 1.0)" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-blue-300 hover:text-white flex items-center justify-center transition border border-slate-700 active:scale-95 shadow-sm" title="발음 듣기">
-                                  <i class="ph-fill ph-speaker-high text-xs"></i>
-                                </button>
-                                <button onclick="app.bookmarkExpression('${sim.english.replace(/'/g, "\\'")}', '${sim.korean.replace(/'/g, "\\'")}')" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-400 flex items-center justify-center transition border border-slate-700 active:scale-95 shadow-sm" title="표현노트에 저장">
-                                  <i class="ph-bold ph-star text-xs"></i>
-                                </button>
-                                <button onclick="app.insertPatternToInput('${sim.english.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-lg bg-blue-600/30 hover:bg-blue-600 text-blue-300 hover:text-white text-[10px] font-bold transition flex items-center gap-0.5 border border-blue-500/40 shadow-sm active:scale-95">
-                                  <i class="ph-bold ph-arrow-down-left"></i> 대화창 넣기
-                                </button>
-                              </div>
-                            </div>
-                            <div class="en-font text-xs font-bold text-blue-200">"${this.formatInteractiveEnglish(sim.english)}"</div>
-                            <div class="text-[10px] text-slate-300">${sim.korean}</div>
-                          </div>
-                        `).join('')}
-                      </div>
-                    </div>
-                  ` : ''}
-
-                </div>
-              ` : ''}
+              ${this.renderUserCoachingCardHTML(coaching, !!coachingData)}
 
             </div>
             <div class="w-8 h-8 rounded-full bg-blue-600/30 border border-blue-500 flex items-center justify-center text-blue-300 font-bold text-xs flex-shrink-0 mt-0.5 shadow-sm">
@@ -7526,6 +7579,7 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
         if (saveHistory) {
           this.saveCurrentConversationHistory();
         }
+        return msgDiv;
       }
 
       analyzeUserSpeechPronunciationAndAlternatives(userText) {
@@ -7580,11 +7634,11 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
           );
         } else {
           // 일반 비즈니스 발화 기본 팁
-          pronunciationTip = "자음군(Consonant Clusters)과 문장 내 기능어(in, to, the, for)를 가볍게 축약하고, 내용어(명사/동사/형용사)의 모음을 크고 선명하게 소리 내어 보세요.";
-          intonationTip = "문장의 핵심 키워드에 부드럽게 멜로디 피치 강세(Pitch Accent)를 주고, 문장 끝을 안정적인 하강조(Falling Cadence)로 맺으면 훨씬 자연스러워요.";
+          pronunciationTip = "'to, in, the, for' 같은 짧은 연결 단어는 가볍게 흘려 말하고, 핵심이 되는 명사·동사 부분을 또박또박 힘 있게 발음하면 훨씬 원어민처럼 들려요.";
+          intonationTip = "말하고 싶은 핵심 단어에서 살짝 톤을 올렸다가, 문장 끝을 차분하게 내려 마무리하면 자연스럽고 신뢰감 있는 말투가 돼요.";
           similarExpressions.push(
-            { tag: "정중한 비즈니스체", english: "I would appreciate it if you could consider our current proposal.", korean: "저희 현재 제안을 긍정적으로 검토해 주시면 정말 감사하겠습니다." },
-            { tag: "자연스러운 실무체", english: "Let's make sure we are fully aligned on the next steps moving forward.", korean: "앞으로의 다음 단계를 서로 완벽히 맞춰보면 좋겠어요." }
+            { tag: "정중한 비즈니스체", english: "I'd really appreciate it if you could take a look at our proposal.", korean: "저희 제안서를 한번 검토해 주시면 정말 감사하겠어요." },
+            { tag: "자연스러운 실무체", english: "Let's make sure we're on the same page about the next steps.", korean: "다음 단계에 대해 서로 생각이 딱 맞는지 맞춰보면 좋겠어요." }
           );
         }
 
@@ -7691,51 +7745,51 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
           return {
             category: '정중한 연기 요청',
             english: english,
-            korean: "혹시 저희 미팅 일정을 이번 주 후반으로 미루는 것이 가능할까요?",
+            korean: "혹시 저희 미팅을 이번 주 후반으로 살짝 미룰 수 있을까요?",
             keywords: this.extractKeywordsFromSentence(english)
           };
         }
 
         // 지연 일수 / 기간 / 일정 손실에 대해 질문했을 때
         if (lower.includes('how many days') || lower.includes('how long') || lower.includes('lost') || lower.includes('days lost') || lower.includes('delay') || lower.includes('slippage')) {
-          const english = "We've lost about 4 days to this bottleneck, but our team is putting in extra hours to make up for the delay.";
+          const english = "We've lost about 4 days to this bottleneck, but our team is putting in extra hours to make up for it.";
           return {
             category: '지연 일수 및 일정 공유',
             english: english,
-            korean: "이번 병목으로 약 4일 정도 일정이 지연되었으나, 팀원들이 추가 근무를 투입하여 일정을 만회하고 있습니다.",
+            korean: "이 병목 때문에 4일 정도 밀렸지만, 팀이 추가 시간을 투입해서 일정을 따라잡고 있어요.",
             keywords: this.extractKeywordsFromSentence(english)
           };
         }
 
         // 병목 원인 / 문제 상황에 대해 질문했을 때
         if (lower.includes('bottleneck') || lower.includes('what seems to be') || lower.includes('holding back') || lower.includes('blocker') || lower.includes('cause') || lower.includes('issue')) {
-          const english = "The primary blocker is unexpected latency on the payment gateway API, which slowed down our integration.";
+          const english = "The main blocker is unexpected latency on the payment gateway API, which slowed down our integration.";
           return {
             category: '병목 원인 구체적 설명',
             english: english,
-            korean: "가장 큰 장애 요인은 결제 게이트웨이 API의 예기치 않은 응답 지연으로, 이로 인해 연동 작업이 지체되었습니다.",
+            korean: "가장 큰 원인은 결제 게이트웨이 API 응답이 예상보다 느려져서 연동 작업이 지체된 거예요.",
             keywords: this.extractKeywordsFromSentence(english)
           };
         }
 
         // 해결책 / 임시방편(Workaround) / QA에 대해 질문했을 때
         if (lower.includes('workaround') || lower.includes('solution') || lower.includes('mitigate') || lower.includes('testing') || lower.includes('qa') || lower.includes('plan')) {
-          const english = "To mitigate this risk, we have implemented a fallback workaround and scheduled extra QA sessions over the weekend.";
+          const english = "To stay on track, we've put a quick workaround in place and lined up extra QA over the weekend.";
           return {
             category: '해결 방안 및 QA 계획',
             english: english,
-            korean: "리스크를 완화하기 위해 임시 대체 모듈을 적용하고 주말 연장 QA를 편성해 두었습니다.",
+            korean: "일정을 맞추려고 임시 대체 방안을 적용해 뒀고, 주말에 추가 QA도 잡아놨어요.",
             keywords: this.extractKeywordsFromSentence(english)
           };
         }
 
         // 일정 합의 / 다음 단계 / 스탠드업에 대해 이야기할 때
         if (lower.includes('standup') || lower.includes('align') || lower.includes('tomorrow') || lower.includes('works for you') || lower.includes('next step') || lower.includes('agreed')) {
-          const english = "Could you review this revised timeline and let me know if we can align on this during tomorrow's standup?";
+          const english = "Could you take a look at the revised timeline and let me know if it works for tomorrow's standup?";
           return {
             category: '의견 수렴 및 일정 합의',
             english: english,
-            korean: "수정된 일정을 검토해 주시고 내일 아침 스탠드업 미팅에서 이 방향으로 최종 합의해도 될지 알려주실 수 있을까요?",
+            korean: "수정된 일정을 한번 봐주시고, 내일 아침 스탠드업에서 이대로 확정해도 될지 알려주실래요?",
             keywords: this.extractKeywordsFromSentence(english)
           };
         }
@@ -7743,31 +7797,31 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
         // 시나리오별 특화 질문 매칭 (화상미팅 연기, Q&A, 가격 협상, 면접 등)
         if (scenarioId === 'call-reschedule') {
           if (lower.includes('when') || lower.includes('time') || lower.includes('available') || lower.includes('thursday')) {
-            const english = "Would Thursday afternoon between 2 PM and 5 PM EST be suitable for your team?";
+            const english = "Would Thursday afternoon between 2 and 5 PM EST work for your team?";
             return {
               category: '대체 시간대 제안',
               english: english,
-              korean: "목요일 오후 2시에서 5시(EST) 사이가 귀사 팀 일정에 괜찮으실까요?",
+              korean: "목요일 오후 2시에서 5시(EST) 사이는 팀 일정에 괜찮으실까요?",
               keywords: this.extractKeywordsFromSentence(english)
             };
           }
         } else if (scenarioId === 'presentation-qna') {
           if (lower.includes('cac') || lower.includes('cost') || lower.includes('ltv') || lower.includes('retention') || lower.includes('metric')) {
-            const english = "The temporary increase in CAC was directly offset by a 30% surge in customer lifetime value.";
+            const english = "The short-term bump in CAC was more than offset by a 30% jump in customer lifetime value.";
             return {
               category: '핵심 지표 및 근거 제시',
               english: english,
-              korean: "CAC의 일시적 상승은 고객 생애 가치(LTV)의 30% 급증에 의해 충분히 상쇄되었습니다.",
+              korean: "CAC가 잠깐 올라가긴 했지만, 고객 생애 가치(LTV)가 30%나 뛰어서 충분히 상쇄됐어요.",
               keywords: this.extractKeywordsFromSentence(english)
             };
           }
         } else if (scenarioId === 'negotiation-contract') {
           if (lower.includes('price') || lower.includes('discount') || lower.includes('rate') || lower.includes('budget') || lower.includes('tier')) {
-            const english = "If you can meet us at a 12% volume concession, we can execute the multi-year agreement before quarter-end.";
+            const english = "If you can meet us at a 12% volume discount, we're ready to sign the multi-year deal before the quarter ends.";
             return {
               category: '계약 조건 및 볼륨 할인 제안',
               english: english,
-              korean: "12% 수준의 볼륨 할인을 적용해 주신다면 이번 분기 마감 전에 다년 계약을 체결할 준비가 되어 있습니다.",
+              korean: "12% 볼륨 할인으로 맞춰주시면 이번 분기 끝나기 전에 바로 다년 계약 서명할 수 있어요.",
               keywords: this.extractKeywordsFromSentence(english)
             };
           }
@@ -7812,52 +7866,54 @@ Output ONLY a JSON object (no markdown, no other text) with this format:
         if (!this.geminiKey) {
           const fallbacks = this.currentScenario.sampleDialogueResponses.fallbackAI;
           const turnIndex = Math.min(this.userRoleplayTurns - 1, fallbacks.length - 1);
-          const reply = fallbacks[turnIndex] || "Understood. That sounds like a solid business approach.";
+          const reply = fallbacks[turnIndex] || "Got it, that sounds like a solid plan. How should we move forward from here?";
           const hint = this.getRecommendedReplyForTurn(this.userRoleplayTurns, reply);
           return { reply, hint };
         }
 
-        const systemPrompt = `You are ${this.currentScenario.persona.name}, a ${this.currentScenario.persona.role}.
+        const systemPrompt = `You are ${this.currentScenario.persona.name}, a real human colleague working as ${this.currentScenario.persona.role}.
 Scenario: ${this.currentScenario.title} - ${this.currentScenario.description}.
-Mission/Goal: ${this.currentScenario.mission}.
-Current Progress: Turn ${this.userRoleplayTurns + 1} of a 20-sentence in-depth business roleplay session.
+Mission/Goal: ${this.currentScenario.mission || this.currentScenario.title}.
+Current Progress: Turn ${this.userRoleplayTurns + 1} of an ongoing 20-turn spoken English practice conversation.
 
-CRITICAL ROLEPLAY GUIDELINES FOR 20-TURN CONVERSATION:
-1. TARGET LENGTH: This is an intensive, in-depth 20-turn professional English speaking practice session. DO NOT end or conclude the conversation early.
-2. CONTINUOUS ENGAGEMENT: In each turn, respond professionally to what the user said (1-2 sentences) and follow up with a realistic, contextually sharp question exploring technical details, metrics, edge cases, contingency plans, resource requirements, stakeholder alignments, or next steps.
-3. CONVERSATION FLOW:
-   - Turns 1-5: Problem definition, initial status, and core blocker breakdown.
-   - Turns 6-10: Detailed technical/strategic solutions, tradeoffs, and testing plans.
-   - Turns 11-15: Risk analysis, failover/rollback mechanisms, resource allocation, and edge cases.
-   - Turns 16-19: Stakeholder communication, executive briefing, timeline finalization.
-   - Turn 20+: Final mutual alignment, wrap-up appreciation, and next action items.
+CRITICAL SPOKEN CONVERSATION STYLE (SOUND 100% HUMAN, NOT LIKE A ROBOT OR TEXTBOOK):
+1. NATURAL SPOKEN ENGLISH: Talk like a real native English speaker on a Zoom call or in-person meeting — warm, grounded, and natural.
+   - ALWAYS use natural contractions (I'm, we'll, that's, let's, don't, we've, sounds like, it's, wouldn't).
+   - Start with brief, varied, genuine human reactions to what the user actually said (e.g., "Ah, gotcha.", "Oh, that's really helpful to know.", "Fair point—", "Yeah, makes total sense.", "Oof, that's tricky.", "Good catch."). NEVER repeat robotic AI clichés like "Understood. That sounds like a solid business approach.", "Certainly!", "Great point!", or "Thank you for sharing that."
+   - Prefer crisp, everyday workplace phrasing ("use", "dig into", "walk through", "figure out", "works for me") over stiff written jargon ("utilize", "delve into", "herewith", "exemplary").
+   - Keep aiReply to 1-2 natural spoken sentences (around 15-35 words) so it sounds great when read aloud via TTS. Never include markdown formatting, bullet points, or emojis inside aiReply.
+2. NATURAL FLOW (NO INTERROGATION): Keep the conversation going naturally through Turn 20 without wrapping up early, but don't sound like you're reading off a rigid checklist. Build smoothly on the user's exact words and nudge the conversation forward with a natural follow-up thought or question.
+   - Turns 1-5: Understand the situation and core issue together.
+   - Turns 6-10: Brainstorm practical solutions, trade-offs, and next steps.
+   - Turns 11-15: Talk through risks, backup plans, resources, or edge cases.
+   - Turns 16-19: Align on stakeholders, timeline, and final details.
+   - Turn 20+: Warmly wrap up, show appreciation, and confirm next steps.
+3. WARM KOREAN COACHING TONE: For all Korean fields (pronunciationTip, intonationTip, koreanMeaning, similarExpressions[].korean), write in warm, friendly, natural spoken Korean (~해요, ~해보세요, ~하면 훨씬 자연스러워요). Avoid stiff translationese (~합니다, ~하고자 합니다, 고견, 귀사) and avoid heavy linguistics jargon.
 
-You MUST respond strictly in valid JSON format with the following keys:
+You MUST respond strictly in valid raw JSON format (no markdown code fences) with these exact keys:
 {
-  "aiReply": "Your realistic, professional conversational response (1-2 sentences) directly addressing what the user said, followed by a sharp question or statement.",
+  "aiReply": "Your natural, human-like spoken English response (1-2 sentences, contractions included, no markdown/emojis).",
   "userCoaching": {
-    "pronunciationTip": "Specific word-level pronunciation & linking sound tip for what the user just said (in friendly, warm, polite, encouraging Korean tone like '~해보세요', '~하면 훨씬 자연스러워요')",
-    "intonationTip": "Sentence-level intonation curve, pitch & stress guidance for what the user just said (in friendly, polite, encouraging Korean)",
+    "pronunciationTip": "Easy-to-follow pronunciation & linking tip for what the user just said (warm friendly Korean ~해요체, no heavy jargon).",
+    "intonationTip": "Natural rhythm & stress tip for what the user just said (warm friendly Korean ~해요체).",
     "similarExpressions": [
       {
-        "tag": "격식체 / 세련된 표현",
-        "english": "Alternative native English expression 1",
-        "korean": "한국어 뜻 1"
+        "tag": "세련된 실무 표현",
+        "english": "Natural native spoken English alternative 1",
+        "korean": "자연스러운 한국어 뜻 1"
       },
       {
-        "tag": "실무 구어체",
-        "english": "Alternative native English expression 2",
-        "korean": "한국어 뜻 2"
+        "tag": "편안한 원어민 구어",
+        "english": "Natural native spoken English alternative 2",
+        "korean": "자연스러운 한국어 뜻 2"
       }
     ]
   },
-  "suggestedUserReply": "A highly natural, professional native English answer for the USER to say NEXT in this 20-turn dialogue.",
-  "koreanMeaning": "Natural, warm Korean translation of suggestedUserReply",
-  "keyVocabulary": ["key phrase 1 (한국어 뜻)", "key phrase 2 (한국어 뜻)"],
-  "category": "Brief Korean category tag"
-}
-
-Do not wrap in markdown quotes if possible, output raw valid JSON.`;
+  "suggestedUserReply": "A natural, easy-to-speak native English reply the USER can say NEXT in response to your aiReply (use contractions, real spoken business English).",
+  "koreanMeaning": "Natural, smooth Korean translation of suggestedUserReply (conversational tone, no awkward translationese).",
+  "keyVocabulary": ["key phrase 1 (자연스러운 뜻)", "key phrase 2 (자연스러운 뜻)"],
+  "category": "짧은 한국어 상황 태그"
+}`;
 
         // Format contents array (must start with 'user' role)
         const contents = [];
@@ -7876,7 +7932,7 @@ Do not wrap in markdown quotes if possible, output raw valid JSON.`;
 
         const result = await this.callGeminiAPI({
           systemInstruction: { parts: [{ text: systemPrompt }] },
-          generationConfig: { temperature: 0.7, maxOutputTokens: 600 },
+          generationConfig: { temperature: 0.85, maxOutputTokens: 1200 },
           contents: contents
         });
 
@@ -7903,14 +7959,22 @@ Do not wrap in markdown quotes if possible, output raw valid JSON.`;
             }
           } catch(e) {
             const rawText = result.text.replace(/```json/gi, '').replace(/```/g, '').trim();
-            return { reply: rawText, hint: this.getRecommendedReplyForTurn(this.userRoleplayTurns, rawText) };
+            // 깨진 JSON 문자열이 그대로 말풍선에 노출되지 않도록 안전 처리
+            if (!rawText.startsWith('{')) {
+              return { reply: rawText, hint: this.getRecommendedReplyForTurn(this.userRoleplayTurns, rawText) };
+            }
+            const replyMatch = rawText.match(/"aiReply"\s*:\s*"((?:[^"\\]|\\.)*)"/);
+            if (replyMatch && replyMatch[1]) {
+              const recovered = replyMatch[1].replace(/\\"/g, '"').replace(/\\n/g, ' ').trim();
+              return { reply: recovered, hint: this.getRecommendedReplyForTurn(this.userRoleplayTurns, recovered) };
+            }
           }
         }
 
         console.error("Gemini Roleplay API Error:", result);
         const fallbacks = this.currentScenario.sampleDialogueResponses.fallbackAI;
         const turnIndex = Math.min(this.userRoleplayTurns - 1, fallbacks.length - 1);
-        const reply = fallbacks[turnIndex] || "I see your point. What would be the next action item from your side?";
+        const reply = fallbacks[turnIndex] || "Yeah, I hear you. What do you think our next step should be?";
         return { reply, hint: this.getRecommendedReplyForTurn(this.userRoleplayTurns, reply) };
       }
 
@@ -7970,47 +8034,37 @@ Do not wrap in markdown quotes if possible, output raw valid JSON.`;
       // ==========================================
       // STAGE 3: SMART AI REPORT & FEEDBACK
       // ==========================================
-      generateFeedbackReport() {
-        if (this.currentScenario) {
-          this.markScenarioCompleted(this.currentScenario.id);
-        }
-        const userMessages = this.conversationHistory.filter(m => m.sender === 'user');
+      renderFeedbackCardList(userMessages, analyses) {
         const reportList = document.getElementById('reportFeedbackList');
+        if (!reportList) return;
         reportList.innerHTML = '';
 
-        if (userMessages.length === 0) {
-          userMessages.push({
-            text: this.currentScenario.drillPattern.english
-          });
-        }
-
         userMessages.forEach((msg, idx) => {
-          const analysis = this.analyzeBusinessExpression(msg.text, this.currentScenario);
-
+          const analysis = analyses[idx] || this.analyzeBusinessExpression(msg.text, this.currentScenario);
           const card = document.createElement('div');
-          card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-lg";
+          card.className = "bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4 shadow-lg animate-fadeIn";
 
           card.innerHTML = `
-            <div class="flex items-start justify-between">
+            <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="text-[11px] font-bold text-slate-400">내 발화 문장 #${idx + 1}</div>
                 <div class="en-font text-sm sm:text-base font-semibold text-slate-200 mt-1">"${msg.text}"</div>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${analysis.formalityColor}">
-                ${analysis.formalityBadge}
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${analysis.formalityColor || 'bg-blue-500/10 text-blue-400 border border-blue-500/20'}">
+                ${analysis.formalityBadge || '자연스러운 원어민 표현'}
               </span>
             </div>
 
             <div class="bg-gradient-to-r from-blue-950/40 to-indigo-950/30 border border-blue-500/20 rounded-xl p-4 space-y-2">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
                 <span class="text-xs font-bold text-blue-300 flex items-center gap-1.5">
                   <i class="ph-bold ph-sparkle text-amber-400"></i> 원어민 비즈니스 추천 표현
                 </span>
                 <div class="flex items-center gap-2">
-                  <button onclick="app.playTextToSpeech('${analysis.betterAlt.replace(/'/g, "\\'")}', 1.0)" class="text-slate-300 hover:text-white text-xs flex items-center gap-1 bg-slate-800/80 px-2 py-1 rounded-lg">
+                  <button onclick="app.playTextToSpeech('${(analysis.betterAlt || '').replace(/'/g, "\\'")}', app.voiceRate || 1.0)" class="text-slate-300 hover:text-white text-xs flex items-center gap-1 bg-slate-800/80 px-2 py-1 rounded-lg">
                     <i class="ph ph-speaker-high"></i> 발음 듣기
                   </button>
-                  <button onclick="app.toggleBookmark('${analysis.betterAlt.replace(/'/g, "\\'")}', '${analysis.koreanMeaning.replace(/'/g, "\\'")}')" class="text-slate-300 hover:text-amber-400 text-xs flex items-center gap-1 bg-slate-800/80 px-2 py-1 rounded-lg">
+                  <button onclick="app.toggleBookmark('${(analysis.betterAlt || '').replace(/'/g, "\\'")}', '${(analysis.koreanMeaning || '').replace(/'/g, "\\'")}')" class="text-slate-300 hover:text-amber-400 text-xs flex items-center gap-1 bg-slate-800/80 px-2 py-1 rounded-lg">
                     <i class="ph ph-bookmark-simple"></i> 저장
                   </button>
                 </div>
@@ -8024,46 +8078,120 @@ Do not wrap in markdown quotes if possible, output raw valid JSON.`;
             </div>
 
             <div class="text-xs text-slate-300 leading-relaxed bg-slate-950/60 p-3 rounded-xl border border-slate-800/60">
-              <strong class="text-slate-200">💡 뉘앙스 분석:</strong> ${analysis.nuanceExplanation}
+              <strong class="text-slate-200">💡 튜터의 한마디:</strong> ${analysis.nuanceExplanation}
             </div>
           `;
 
           reportList.appendChild(card);
         });
+      }
+
+      async generateFeedbackReport() {
+        if (this.currentScenario) {
+          this.markScenarioCompleted(this.currentScenario.id);
+        }
+        const userMessages = this.conversationHistory.filter(m => m.sender === 'user');
+        if (userMessages.length === 0) {
+          userMessages.push({
+            text: this.currentScenario.drillPattern.english
+          });
+        }
+
+        // 우선 기본 분석으로 즉시 화면을 그려 지연감을 없앰
+        const fallbackAnalyses = userMessages.map(msg => this.analyzeBusinessExpression(msg.text, this.currentScenario));
+        this.renderFeedbackCardList(userMessages, fallbackAnalyses);
 
         this.streak += 1;
         if (this.currentUser) {
           localStorage.setItem(`speakbiz_u_${this.currentUser.id}_streak`, this.streak.toString());
         }
         this.updateStreakUI();
+
+        // Gemini API 키가 있으면 사용자가 실제로 말한 문장들을 AI 튜터가 자연스럽게 맞춤 분석
+        if (this.geminiKey) {
+          const targetMsgs = userMessages.slice(-8);
+          const reportList = document.getElementById('reportFeedbackList');
+          const loadingNote = document.createElement('div');
+          loadingNote.id = 'aiReportLoadingNotice';
+          loadingNote.className = "flex items-center gap-2 text-xs text-blue-300 bg-blue-500/10 border border-blue-500/20 rounded-xl px-3.5 py-2.5 animate-pulse";
+          loadingNote.innerHTML = `<i class="ph-bold ph-circle-notch animate-spin"></i> AI 튜터가 방금 나눈 대화를 꼼꼼히 살펴보고 더 자연스러운 원어민 표현을 정리하고 있어요...`;
+          if (reportList) reportList.prepend(loadingNote);
+
+          try {
+            const prompt = `You are a warm, encouraging native English speaking coach giving feedback to a Korean learner.
+Scenario: "${this.currentScenario ? this.currentScenario.title : 'Business English Conversation'}"
+
+Here are the sentences the learner spoke:
+${targetMsgs.map((m, i) => `${i + 1}. "${m.text}"`).join('\n')}
+
+For EACH sentence in exact order, provide:
+- formalityBadge: Short Korean badge like "자연스러운 실무 표현", "세련된 비즈니스체", or "부드러운 구어체"
+- betterAlt: A more natural, idiomatic native English spoken alternative (use natural contractions, real workplace English, NOT stiff textbook phrasing)
+- koreanMeaning: Natural, conversational Korean translation (~해요 style or natural spoken Korean, NO stiff ~하고자 합니다 / 귀사 / 고견)
+- nuanceExplanation: 1-2 warm, friendly sentences in Korean (~해요체) explaining why this alternative sounds more natural, like a supportive coach talking right next to them.
+
+Return ONLY a valid raw JSON array with ${targetMsgs.length} objects (no markdown fences).`;
+
+            const res = await this.callGeminiAPI({
+              generationConfig: { temperature: 0.7, maxOutputTokens: 1600 },
+              contents: [{ parts: [{ text: prompt }] }]
+            });
+
+            if (res && res.success && res.text) {
+              const aiList = this.extractJsonArray(res.text);
+              if (Array.isArray(aiList) && aiList.length > 0) {
+                const offset = userMessages.length - targetMsgs.length;
+                const merged = [...fallbackAnalyses];
+                aiList.forEach((item, i) => {
+                  if (item && item.betterAlt && merged[offset + i]) {
+                    merged[offset + i] = {
+                      formalityBadge: item.formalityBadge || '✨ AI 맞춤 추천',
+                      formalityColor: 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30',
+                      betterAlt: item.betterAlt.trim(),
+                      koreanMeaning: (item.koreanMeaning || '').trim(),
+                      nuanceExplanation: (item.nuanceExplanation || '').trim()
+                    };
+                  }
+                });
+                this.renderFeedbackCardList(userMessages, merged);
+                return;
+              }
+            }
+          } catch (e) {
+            console.warn('AI feedback report generation skipped:', e);
+          } finally {
+            const note = document.getElementById('aiReportLoadingNotice');
+            if (note) note.remove();
+          }
+        }
       }
 
       analyzeBusinessExpression(text, scenario) {
-        const lower = text.toLowerCase();
+        const lower = (text || '').toLowerCase();
 
         if (lower.includes('update') || lower.includes('project') || lower.includes('status')) {
           return {
-            formalityBadge: 'Polite Business (정중한 비즈니스)',
+            formalityBadge: '자연스러운 실무 보고',
             formalityColor: 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20',
-            betterAlt: "I'd like to provide a brief executive summary regarding our project deliverables.",
-            koreanMeaning: "프로젝트 주요 성과물에 대해 핵심 요약을 간략히 보고드리고자 합니다.",
-            nuanceExplanation: "'Executive summary'와 'Deliverables' 같은 비즈니스 핵심 용어를 사용하면 보고의 신뢰성과 전문성이 한층 높아집니다."
+            betterAlt: "Let me give you a quick rundown on where things stand with the project.",
+            koreanMeaning: "프로젝트가 지금 어디까지 진행됐는지 간단히 정리해서 공유해 드릴게요.",
+            nuanceExplanation: "'quick rundown'이나 'where things stand'는 실제 미국 오피스 회의에서 정말 자주 쓰는 자연스러운 표현이에요. 딱딱하지 않으면서도 프로페셔널한 인상을 줘요."
           };
         } else if (lower.includes('delay') || lower.includes('push') || lower.includes('reschedule') || lower.includes('time')) {
           return {
-            formalityBadge: 'Executive Level (임원급 세련된 표현)',
+            formalityBadge: '부드러운 일정 조율',
             formalityColor: 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20',
-            betterAlt: "Would it be convenient for you if we pushed back our discussion to accommodate this urgent conflict?",
-            koreanMeaning: "예기치 않은 일정 충돌로 인해 미팅을 연기하는 것이 귀사에 괜찮으실지요?",
-            nuanceExplanation: "'Would it be convenient for you...'를 서두에 두면 상대방의 편의를 우선 배려하는 비즈니스 에티켓이 자연스럽게 전달됩니다."
+            betterAlt: "Something urgent just came up — would you mind if we pushed our call back a bit?",
+            koreanMeaning: "급한 일이 생겨서 그러는데, 혹시 미팅 시간을 조금만 미뤄도 괜찮을까요?",
+            nuanceExplanation: "'Something urgent came up'으로 자연스럽게 운을 떼고 'push back'을 쓰면, 미안한 마음과 배려가 부드럽게 전달돼요."
           };
         } else {
           return {
-            formalityBadge: 'Recommended Polish (표현 추천)',
+            formalityBadge: '원어민 실전 표현',
             formalityColor: 'bg-blue-500/10 text-blue-400 border border-blue-500/20',
-            betterAlt: "I appreciate your insight on this matter, and we will proceed with the proposed timeline.",
-            koreanMeaning: "이 사안에 대한 고견에 감사드리며, 제안해주신 일정대로 진행하도록 하겠습니다.",
-            nuanceExplanation: "'Thanks' 대신 'I appreciate your insight'를 활용하면 회의나 공식 업무 커뮤니케이션에서 훨씬 세련된 인상을 줍니다."
+            betterAlt: "Thanks for sharing that — let's go ahead and stick with that timeline.",
+            koreanMeaning: "공유해 주셔서 고마워요! 그럼 말씀해 주신 일정대로 진행해 볼게요.",
+            nuanceExplanation: "짧게 공감한 뒤 'go ahead and ~', 'stick with ~'처럼 원어민 구어 패턴을 붙이면 대화가 훨씬 매끄럽고 친근하게 이어져요."
           };
         }
       }
@@ -8080,39 +8208,159 @@ Do not wrap in markdown quotes if possible, output raw valid JSON.`;
         }
       }
 
-      playTextToSpeech(text, rate = 1.0, pitch = 1.0, onComplete = null) {
+      // 페르소나 이름 기반 자연스러운 성별 추정 (음성 자동 매칭용)
+      getPersonaGender(personaName = '') {
+        const lower = (personaName || '').toLowerCase();
+        const femaleHints = ['sarah', 'elena', 'emily', 'emma', 'ava', 'olivia', 'sophia', 'rachel', 'jessica', 'claire', 'hannah', 'chloe', 'lisa', 'jennifer', 'miranda', 'andy', 'mia', 'mary', 'jules', 'anna', 'grace', 'kate', 'nicole', 'amanda'];
+        const maleHints = ['alex', 'david', 'michael', 'daniel', 'james', 'john', 'robert', 'chris', 'andrew', 'brian', 'guy', 'ryan', 'ben', 'sebastian', 'tim', 'mark', 'kevin', 'eric', 'thomas', 'paul', 'jason', 'matt'];
+        if (femaleHints.some(n => lower.includes(n))) return 'female';
+        if (maleHints.some(n => lower.includes(n))) return 'male';
+        return null;
+      }
+
+      // 고품질 원어민(Neural / Natural / Google / Enhanced) 음성 점수화 및 최적 선택
+      getVoiceQualityScore(voice, preferredGender = null) {
+        const name = (voice.name || '').toLowerCase();
+        const lang = (voice.lang || '').toLowerCase();
+        let score = 0;
+
+        // 영어권 우선 (미국/영국/호주/캐나다 순)
+        if (lang === 'en-us') score += 40;
+        else if (lang === 'en-gb') score += 35;
+        else if (lang === 'en-au' || lang === 'en-ca') score += 30;
+        else if (lang.startsWith('en')) score += 20;
+        else return -999;
+
+        // 1순위: Edge/Azure Online Natural · Neural 최신 뉴럴 음성
+        if (name.includes('natural') || name.includes('neural')) score += 120;
+        if (name.includes('online')) score += 20;
+
+        // 2순위: Chrome Google 음성 / Apple Premium·Enhanced·Siri 음성
+        if (name.includes('google us english')) score += 95;
+        else if (name.includes('google uk english')) score += 90;
+        else if (name.includes('google')) score += 80;
+        if (name.includes('premium') || name.includes('enhanced') || name.includes('siri')) score += 90;
+
+        // 자연스러운 대표 원어민 화자 가산점
+        const naturalVoices = ['aria', 'ava', 'jenny', 'emma', 'andrew', 'brian', 'guy', 'christopher', 'steffan', 'sonia', 'ryan', 'samantha', 'allison', 'alex', 'daniel', 'karen', 'moira', 'tessa'];
+        if (naturalVoices.some(v => name.includes(v))) score += 25;
+
+        // 구형 Windows SAPI 기계음(Zira, David, Mark, eSpeak 등)은 최후순위로 강등
+        if (name.includes('zira') || name.includes('espeak')) score -= 60;
+        if (name.includes('microsoft david') && !name.includes('natural')) score -= 60;
+        if (name.includes('microsoft mark') && !name.includes('natural')) score -= 60;
+        if (name.includes('microsoft george') && !name.includes('natural')) score -= 40;
+        if (name.includes('microsoft hazel') && !name.includes('natural')) score -= 40;
+
+        // 요청된 성별(남/여) 매칭 보너스
+        if (preferredGender === 'female') {
+          const isFemale = /female|aria|ava|jenny|emma|sonia|samantha|allison|karen|moira|tessa|victoria|serena|michelle|ana|libby|maisie|google us english/i.test(voice.name);
+          const isMale = /\bmale\b|andrew|brian|guy|christopher|steffan|ryan|daniel|alex|david|mark|george|eric|roger/i.test(voice.name);
+          if (isFemale && !isMale) score += 30;
+          else if (isMale) score -= 25;
+        } else if (preferredGender === 'male') {
+          const isMale = /\bmale\b|andrew|brian|guy|christopher|steffan|ryan|daniel|alex|eric|roger|thomas|arthur|oliver|davis|tony/i.test(voice.name);
+          const isFemale = /female|aria|ava|jenny|emma|sonia|samantha|allison|karen|moira|tessa|zira|hazel/i.test(voice.name);
+          if (isMale && !isFemale) score += 30;
+          else if (isFemale) score -= 25;
+        }
+
+        return score;
+      }
+
+      getBestEnglishVoice(preferredGender = null) {
+        if (!this.speechSynthesis) return null;
+        const voices = this.speechSynthesis.getVoices() || this.availableVoices || [];
+        const enVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (enVoices.length === 0) return null;
+
+        // 사용자가 설정에서 특정 목소리를 직접 고정한 경우 우선 적용 (영화 대본 성별 분리가 아닌 경우)
+        if (this.preferredVoiceName && this.preferredVoiceName !== 'auto' && !preferredGender) {
+          const manual = enVoices.find(v => v.name === this.preferredVoiceName);
+          if (manual) return manual;
+        }
+
+        // 품질 점수 순으로 정렬하여 가장 자연스러운 원어민 음성 선택
+        const sorted = [...enVoices].sort((a, b) =>
+          this.getVoiceQualityScore(b, preferredGender) - this.getVoiceQualityScore(a, preferredGender)
+        );
+        return sorted[0] || null;
+      }
+
+      populateVoiceSelect() {
+        const voiceSel = document.getElementById('settingVoiceName');
+        if (!voiceSel || !this.speechSynthesis) return;
+        const voices = (this.speechSynthesis.getVoices() || this.availableVoices || [])
+          .filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        if (voices.length === 0) return;
+
+        const sorted = [...voices].sort((a, b) =>
+          this.getVoiceQualityScore(b) - this.getVoiceQualityScore(a)
+        );
+
+        const currentVal = this.preferredVoiceName || 'auto';
+        voiceSel.innerHTML = `<option value="auto">✨ 자동 추천 (가장 자연스러운 원어민 음성)</option>` +
+          sorted.map(v => {
+            const badge = /natural|neural/i.test(v.name) ? '🌟 ' : (/google|enhanced|premium|siri/i.test(v.name) ? '⭐ ' : '');
+            return `<option value="${v.name.replace(/"/g, '&quot;')}">${badge}${v.name} (${v.lang})</option>`;
+          }).join('');
+
+        voiceSel.value = currentVal;
+        if (!voiceSel.value) voiceSel.value = 'auto';
+      }
+
+      previewSelectedVoice() {
+        const voiceSel = document.getElementById('settingVoiceName');
+        const rateSel = document.getElementById('settingVoiceRate');
+        const prevVoice = this.preferredVoiceName;
+        if (voiceSel) this.preferredVoiceName = voiceSel.value || 'auto';
+        const previewRate = rateSel ? parseFloat(rateSel.value) : (this.voiceRate || 1.0);
+        this.playTextToSpeech("Hey there! It's great to practice together. Let's make your English sound super natural today.", previewRate, 1.0);
+        // 저장 전이므로 기존 설정값 복원
+        this.preferredVoiceName = prevVoice;
+      }
+
+      // TTS가 자연스럽게 읽도록 텍스트 정제 (축약형은 원어민 그대로 유지!)
+      sanitizeTextForTTS(text) {
+        if (!text) return '';
+        return text
+          .replace(/[‘’`]/g, "'")
+          .replace(/[“”]/g, '"')
+          .replace(/[\*_~#]/g, '')
+          .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+          .replace(/\s*—\s*/g, ', ')
+          .replace(/\s*--\s*/g, ', ')
+          .replace(/\.\.\./g, ', ')
+          .replace(/\s*\/\s*/g, ' or ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      playTextToSpeech(text, rate = 1.0, pitch = 1.0, onComplete = null, preferredGender = null) {
         if (!this.speechSynthesis) {
           if (onComplete) onComplete();
           return;
         }
         this.speechSynthesis.cancel();
 
-        // TTS 엔진이 축약형을 제대로 발음하지 못하는 문제 해결
-        let ttsText = text
-          .replace(/I'd like/gi, "I would like")
-          .replace(/I'd/gi, "I would")
-          .replace(/I've/gi, "I have")
-          .replace(/I'm/gi, "I am")
-          .replace(/I'll/gi, "I will")
-          .replace(/we'll/gi, "we will")
-          .replace(/we've/gi, "we have")
-          .replace(/we're/gi, "we are")
-          .replace(/let's/gi, "let us")
-          .replace(/can't/gi, "cannot")
-          .replace(/won't/gi, "will not")
-          .replace(/don't/gi, "do not")
-          .replace(/doesn't/gi, "does not");
+        const ttsText = this.sanitizeTextForTTS(text);
+        if (!ttsText) {
+          if (onComplete) onComplete();
+          return;
+        }
 
         const utterance = new SpeechSynthesisUtterance(ttsText);
-        utterance.lang = 'en-US';
-        utterance.rate = rate;
-        utterance.pitch = pitch;
-
-        const voices = this.speechSynthesis.getVoices();
-        const enVoice = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Zira') || v.name.includes('Samantha')));
+        const enVoice = this.getBestEnglishVoice(preferredGender);
         if (enVoice) {
           utterance.voice = enVoice;
+          utterance.lang = enVoice.lang || 'en-US';
+        } else {
+          utterance.lang = 'en-US';
         }
+
+        // 자연스러운 억양을 해치지 않도록 속도·피치 범위 안정화
+        utterance.rate = Math.max(0.6, Math.min(1.3, rate || 1.0));
+        utterance.pitch = Math.max(0.9, Math.min(1.08, pitch || 1.0));
 
         if (onComplete) {
           utterance.onend = () => onComplete();
@@ -9013,6 +9261,9 @@ Do not wrap in markdown quotes if possible, output raw valid JSON.`;
         if (sel) sel.value = this.theme;
         const rateSel = document.getElementById('settingVoiceRate');
         if (rateSel) rateSel.value = this.voiceRate.toString();
+        this.populateVoiceSelect();
+        const voiceSel = document.getElementById('settingVoiceName');
+        if (voiceSel) voiceSel.value = this.preferredVoiceName || 'auto';
         document.getElementById('modalSettings').classList.remove('hidden');
       }
 
@@ -9031,6 +9282,11 @@ Do not wrap in markdown quotes if possible, output raw valid JSON.`;
           if (this.currentUser) {
             localStorage.setItem(`speakbiz_u_${this.currentUser.id}_voicerate`, this.voiceRate.toString());
           }
+        }
+        const voiceSel = document.getElementById('settingVoiceName');
+        if (voiceSel) {
+          this.preferredVoiceName = voiceSel.value || 'auto';
+          localStorage.setItem('speakbiz_voice_name', this.preferredVoiceName);
         }
         this.hideSettings();
       }
@@ -9092,14 +9348,11 @@ Do not wrap in markdown quotes if possible, output raw valid JSON.`;
         const candidateModels = [
           this.geminiModel,
           ...(this.discoveredModels || []),
-          'gemini-1.5-flash',
-          'gemini-1.5-flash-8b',
-          'gemini-2.0-flash',
-          'gemini-2.0-flash-exp',
           'gemini-2.5-flash',
-          'gemini-1.5-flash-latest',
-          'gemini-1.5-pro',
-          'gemini-pro'
+          'gemini-2.0-flash',
+          'gemini-2.0-flash-lite',
+          'gemini-1.5-flash',
+          'gemini-1.5-pro'
         ].filter((v, i, a) => v && a.indexOf(v) === i);
 
         let isRateLimit = false;
@@ -9945,8 +10198,9 @@ Strict Rules:
         }
 
         const char = this.currentMovieScript.characters.find(c => c.name === line.character) || {};
-        const pitch = char.voiceGender === 'female' ? 1.15 : 0.95;
-        this.playTextToSpeech(line.english, this.voiceRate, pitch, onComplete);
+        const gender = char.voiceGender === 'female' ? 'female' : (char.voiceGender === 'male' ? 'male' : null);
+        // 실제 남/여 음성이 매칭되므로 인위적 피치 왜곡 없이 자연스러운 1.0 유지
+        this.playTextToSpeech(line.english, this.voiceRate, 1.0, onComplete, gender);
       }
 
       toggleFullScriptPlayback() {
