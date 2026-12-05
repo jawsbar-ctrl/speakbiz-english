@@ -9260,7 +9260,10 @@ Return ONLY a valid raw JSON array with ${targetMsgs.length} objects (no markdow
         const sel = document.getElementById('settingTheme');
         if (sel) sel.value = this.theme;
         const rateSel = document.getElementById('settingVoiceRate');
-        if (rateSel) rateSel.value = this.voiceRate.toString();
+        if (rateSel) {
+          const matchedOpt = Array.from(rateSel.options).find(o => Math.abs(parseFloat(o.value) - (this.voiceRate || 1.0)) < 0.01);
+          rateSel.value = matchedOpt ? matchedOpt.value : '1.0';
+        }
         this.populateVoiceSelect();
         const voiceSel = document.getElementById('settingVoiceName');
         if (voiceSel) voiceSel.value = this.preferredVoiceName || 'auto';
@@ -10120,7 +10123,10 @@ Strict Rules:
 
         // Update Setting Modal select if open
         const rateSel = document.getElementById('settingVoiceRate');
-        if (rateSel) rateSel.value = this.voiceRate.toString();
+        if (rateSel) {
+          const matchedOpt = Array.from(rateSel.options).find(o => Math.abs(parseFloat(o.value) - (this.voiceRate || 1.0)) < 0.01);
+          if (matchedOpt) rateSel.value = matchedOpt.value;
+        }
       }
 
       toggleLoopScriptLine(lineId) {
